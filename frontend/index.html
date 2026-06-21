@@ -1,52 +1,16 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>mmWave Vitals Dashboard</title>
-  <style>
-    body { background-color: #0e0e11; color: #fff; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; margin: 0; padding: 20px; }
-    .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; background: #1c1c21; padding: 15px 20px; border-radius: 8px; border: 1px solid #333; }
-    .header-controls input { background: #2a2a30; border: 1px solid #444; color: white; padding: 8px; border-radius: 4px; width: 250px; margin-right: 10px; }
-    .header-controls button { background: #6b21a8; color: white; border: none; padding: 8px 16px; border-radius: 4px; cursor: pointer; font-weight: bold; }
-    #status { font-weight: bold; color: #ff9900; }
-    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-    .panel { background-color: #1c1c21; padding: 20px; border-radius: 8px; border: 1px solid #333; display: flex; flex-direction: column; }
-    .panel-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px; }
-    .title { margin: 0; font-size: 1.1em; color: #aaa; }
-    .value { font-size: 2.5em; font-weight: bold; }
-    .chart-container { position: relative; height: 200px; width: 100%; }
-  </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="mmWave Drive — Real-time drowsiness detection dashboard using mmWave radar vital signs monitoring" />
+  <title>mmWave Drive — Drowsiness Detection Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
 </head>
 <body>
-  <div class="header">
-    <div>
-      <h2>Vitals Dashboard</h2>
-      <p>Status: <span id="status">Disconnected</span></p>
-    </div>
-    <div class="header-controls">
-      <input type="text" id="ws_url" value="ws://192.168.1.50:9090" placeholder="ws://<ROS2_IP>:9090">
-      <button id="connect_btn">Connect</button>
-    </div>
-  </div>
-
-  <div class="grid">
-    <div class="panel">
-      <div class="panel-header"><h3 class="title">Heart Rate (TI)</h3><div class="value" id="val_hr_ti">--</div></div>
-      <div class="chart-container"><canvas id="chart_hr_ti"></canvas></div>
-    </div>
-    <div class="panel">
-      <div class="panel-header"><h3 class="title">Heart Rate (SS)</h3><div class="value" id="val_hr_ss">--</div></div>
-      <div class="chart-container"><canvas id="chart_hr_ss"></canvas></div>
-    </div>
-    <div class="panel">
-      <div class="panel-header"><h3 class="title">Breath Rate (TI)</h3><div class="value" id="val_br_ti">--</div></div>
-      <div class="chart-container"><canvas id="chart_br_ti"></canvas></div>
-    </div>
-    <div class="panel">
-      <div class="panel-header"><h3 class="title">Breath Rate (SS)</h3><div class="value" id="val_br_ss">--</div></div>
-      <div class="chart-container"><canvas id="chart_br_ss"></canvas></div>
-    </div>
-  </div>
-  <script type="module" src="/src/app.ts"></script>
+  <div id="root"></div>
+  <script type="module" src="/src/main.tsx"></script>
 </body>
 </html>
